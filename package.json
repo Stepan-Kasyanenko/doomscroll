@@ -2,10 +2,13 @@
   "name": "doomscroll",
   "private": true,
   "scripts": {
-    "start": "live-server --port=8080 --open=/",
-    "dev": "live-server --port=8080 --open=/"
+    "start": "live-server --port=4020 --open=/ --watch=js/**/*.js,css/**/*.css,index.html",
+    "dev": "live-server --port=4020 --open=/ --watch=js/**/*.js,css/**/*.css,index.html",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
-    "live-server": "^1.2.2"
+    "live-server": "^1.2.2",
+    "prettier": "^3.5.3"
   }
 }
