@@ -2,8 +2,7 @@
   "name": "doomscroll",
   "private": true,
   "scripts": {
-    "start": "live-server --port=4020 --open=/ --watch=js/**/*.js,css/**/*.css,index.html",
-    "dev": "live-server --port=4020 --open=/ --watch=js/**/*.js,css/**/*.css,index.html",
+    "dev": "live-server --port=4020 --open=/ --watch=src/**/*.**",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

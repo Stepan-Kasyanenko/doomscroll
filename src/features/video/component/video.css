@@ -1,0 +1,35 @@
+.app-video-container {
+    max-width: 40rem;
+    height: 100vh;
+    margin: 0 auto;
+    overflow: auto;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE / legacy Edge */
+    scroll-snap-type: y mandatory;
+
+    .video-container {
+        position: relative;
+        scroll-snap-align: start;
+        height: 100%;
+        width: 100%;
+        object-fit: contain;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center;
+
+        .video-element {
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+}
+
+.app-video-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Chromium Edge */
+}
