@@ -1,13 +1,13 @@
 import { VideoApiService } from "../service/video-api.service.js";
-import { Player } from "../../../common/player.js";
+import { VideoPlayer } from "../../../common/video-player/video-player.js";
 
 const VISIBILITY_HALF = 0.5;
 
 function attachVideo(container) {
-  const player = new Player();
+  const player = new VideoPlayer();
   player.init(container.dataset.src);
   container.style.backgroundImage = "none";
-  container.appendChild(player.getVideo());
+  container.appendChild(player.getVideoContainer());
   player.play();
 }
 

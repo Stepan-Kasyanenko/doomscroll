@@ -1,4 +1,5 @@
 @import "./features/video/component/video.css";
+@import "./common/video-player/video-player.css";
 
 *,
 *::before,
