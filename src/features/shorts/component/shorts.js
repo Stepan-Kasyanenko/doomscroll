@@ -1,6 +1,7 @@
 import { VideoApiService } from "../service/video-api.service.js";
 import { VideoPlayer } from "../../../common/video-player/video-player.js";
 import { AppQueryParam } from "../../../util/app-query-param.js";
+import { LoadStyle } from "../../../util/load-style.js";
 
 const VISIBILITY_HALF = 0.5;
 const PAGE_QUERY_PARAM = "page";
@@ -10,13 +11,17 @@ export class Shorts {
   #appContainer = null;
   #mainElement = null;
 
-  constructor(mainElement) {
-    this.#mainElement = mainElement;
-  }
-
   static async init(mainElement) {
     const shorts = new Shorts(mainElement);
+    await Promise.all([
+      LoadStyle.load("src/features/shorts/component/shorts.css"),
+      VideoPlayer.init(),
+    ]);
     return shorts.init();
+  }
+
+  constructor(mainElement) {
+    this.#mainElement = mainElement;
   }
 
   async init() {
