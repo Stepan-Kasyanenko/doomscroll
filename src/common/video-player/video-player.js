@@ -23,12 +23,16 @@ export class VideoPlayer {
   static removeByHost(hostContainer) {
     VideoPlayer.#byHost.delete(hostContainer);
   }
+  get hostContainer() {
+    return this.#hostContainer;
+  }
   initControls() {
     this.#controls = document.createElement("div");
     this.#controls.className = "video-player__controls";
     this.#playButton = document.createElement("button");
     this.#playButton.className = "video-player__play-button";
     this.#playButton.innerHTML = PLAY_ICON;
+    this.#playButton.addEventListener("click", this.#onToggleClick);
     this.#controls.appendChild(this.#playButton);
     this.#container.appendChild(this.#controls);
     this.#syncButtonState();
@@ -42,7 +46,6 @@ export class VideoPlayer {
   }
   connect() {
     if (!this.#connected) {
-      console.log("connect", this.#hostContainer.id);
       this.#connected = true;
       this.#container = document.createElement("div");
       this.#container.className = "video-player";
@@ -63,7 +66,6 @@ export class VideoPlayer {
   disconnect() {
     if (this.#connected) {
       this.#connected = false;
-      console.log("disconnect", this.#hostContainer.id);
       this.#video.removeEventListener("click", this.#onToggleClick);
       this.#playButton.removeEventListener("click", this.#onToggleClick);
       this.#container.remove();

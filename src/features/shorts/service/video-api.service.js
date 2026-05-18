@@ -47,7 +47,8 @@ const SOURCES = [
 ];
 
 export const VideoApiService = {
-  getVideoSources: async () => {
+  // that's imitating the video API service. Page is the page number.
+  getVideoSources: async (page) => {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve(SOURCES);

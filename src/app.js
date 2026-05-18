@@ -1,3 +1,3 @@
-import { Video } from "./features/video/component/video.js";
+import { Shorts } from "./features/shorts/component/shorts.js";
 
-Video.init(document.querySelector("main"));
+Shorts.init(document.querySelector("main"));

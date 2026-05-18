@@ -1,4 +1,4 @@
-.app-video-container {
+.app-shorts {
   max-width: 40rem;
   height: 100vh;
   margin: 0 auto;
@@ -9,7 +9,7 @@
   /* IE / legacy Edge */
   scroll-snap-type: y mandatory;
 
-  .video-container {
+  .app-shorts__container {
     position: relative;
     scroll-snap-align: start;
     height: 100%;
@@ -24,7 +24,7 @@
   }
 }
 
-.app-video-container::-webkit-scrollbar {
+.app-shorts::-webkit-scrollbar {
   display: none;
   /* Chrome, Safari, Chromium Edge */
 }
