@@ -1,13 +1,17 @@
 export class AppQueryParam {
   static get(paramName) {
-    const raw = new URLSearchParams(window.location.search).get(paramName);
-    const page = Number.parseInt(raw ?? "0", 10);
-    return Number.isFinite(page) && page >= 0 ? page : 0;
+    return new URLSearchParams(window.location.search).get(paramName);
   }
 
-  static set(paramName, page) {
+  static getNumber(paramName, defaultValue) {
+    const raw = this.get(paramName);
+    const num = Number.parseInt(raw ?? defaultValue, 10);
+    return Number.isFinite(num) ? num : defaultValue;
+  }
+
+  static set(paramName, value) {
     const url = new URL(window.location.href);
-    url.searchParams.set(paramName, String(page));
+    url.searchParams.set(paramName, String(value));
     history.replaceState(null, "", url);
   }
 }

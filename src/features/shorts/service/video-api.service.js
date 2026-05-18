@@ -51,8 +51,8 @@ export const VideoApiService = {
   getVideoSources: async (page) => {
     return new Promise((resolve) => {
       setTimeout(() => {
-        resolve(SOURCES);
-      }, 1000);
+        resolve(SOURCES.slice(0, 3));
+      }, 2000);
     });
   },
 };
