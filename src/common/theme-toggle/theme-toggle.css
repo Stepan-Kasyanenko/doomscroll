@@ -1,0 +1,32 @@
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-theme-toggle-border);
+  border-radius: 50%;
+  background-color: var(--color-theme-toggle-bg);
+  color: var(--color-theme-toggle-icon);
+  cursor: pointer;
+  box-shadow: 0 2px 12px var(--color-shadow);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+}
+
+.theme-toggle__icon {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
