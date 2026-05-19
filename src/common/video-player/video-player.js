@@ -64,6 +64,7 @@ export class VideoPlayer {
       this.#video.addEventListener("click", this.#onToggleClick);
       this.#container.appendChild(this.#video);
       this.#hostContainer.appendChild(this.#container);
+      this.#hostContainer.style.backgroundImage = `none`;
 
       this.initControls();
     }

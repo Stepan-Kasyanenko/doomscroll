@@ -23,7 +23,6 @@
     height: 100%;
     display: flex;
     justify-content: center;
-    background-color: var(--color-video-scrim);
     align-items: center;
     .video-player__play-button {
       pointer-events: auto;
@@ -38,6 +37,10 @@
       justify-content: center;
       align-items: center;
       color: var(--color-video-control-icon);
+      transition: transform 0.15s ease;
+    }
+    .video-player__play-button:hover {
+      transform: scale(1.05);
     }
   }
   .video-player__controls--playing {
