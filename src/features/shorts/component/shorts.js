@@ -19,6 +19,11 @@ export class Shorts {
   #loadingPreviousElement = null;
 
   #loadingMore = false;
+  #totalPages = 0;
+
+  #currentPage = 0;
+
+  static #PAGE_SYMBOL = Symbol("PAGE_NUMBER");
 
   static async init(mainElement) {
     const shorts = new Shorts(mainElement);
@@ -33,8 +38,8 @@ export class Shorts {
     this.#createAppContainer();
     this.#createVisibilityShortsObserver();
     this.#createVisibilityLoadMoreObserver();
-
-    await this.#initPlayers(this.currentPage);
+    this.#loadCurrentPage();
+    await this.#initPlayers(this.#currentPage);
     this.#createLoadingMoreElements();
   }
 
@@ -46,6 +51,8 @@ export class Shorts {
     this.#appContainer.prepend(this.#loadingPreviousElement);
     this.#visibilityLoadMoreObserver.observe(this.#loadingNextElement);
     this.#visibilityLoadMoreObserver.observe(this.#loadingPreviousElement);
+
+    this.#toggleLoadingElementsVisibility();
   }
 
   #processVideo(container, ratio) {
@@ -67,11 +74,24 @@ export class Shorts {
     }
   }
 
+  #processPage(container, ratio) {
+    if (ratio > Shorts.#VISIBILITY_HALF) {
+      return;
+    }
+    const page = container.getAttribute("data-page");
+    if (page && page !== this.#currentPage) {
+      this.#currentPage = parseInt(page, 10);
+      this.#saveCurrentPage();
+      this.#toggleLoadingElementsVisibility();
+    }
+  }
+
   #createVisibilityShortsObserver() {
     this.#visibilityShortsObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           this.#processVideo(entry.target, entry.intersectionRatio);
+          this.#processPage(entry.target, entry.intersectionRatio);
         });
       },
       { root: this.#appContainer, threshold: [0.1, 0.5, 1] }
@@ -95,7 +115,7 @@ export class Shorts {
     this.#mainElement.appendChild(this.#appContainer);
   }
 
-  #createVideoPlayers(sources, append = true) {
+  #createVideoPlayers(page, sources, append = true) {
     sources.forEach((source, index) => {
       const videoContainer = document.createElement("div");
       videoContainer.className = "app-shorts__container";
@@ -105,6 +125,8 @@ export class Shorts {
       } else {
         this.#appContainer.prepend(videoContainer);
       }
+      videoContainer.dataset[Shorts.#PAGE_SYMBOL] = page;
+      videoContainer.setAttribute("data-page", page);
       this.#visibilityShortsObserver.observe(videoContainer);
       new VideoPlayer(videoContainer, source);
     });
@@ -115,6 +137,23 @@ export class Shorts {
     loadNextElement.className = `app-shorts__loading-more app-shorts__loading-more${next ? "--next" : "--previous"}`;
     loadNextElement.innerHTML = "Loading more videos...";
     return loadNextElement;
+  }
+
+  #toggleLoadingPreviousElementVisibility(visible) {
+    this.#loadingPreviousElement.style.visibility = visible
+      ? "visible"
+      : "hidden";
+  }
+
+  #toggleLoadingNextElementVisibility(visible) {
+    this.#loadingNextElement.style.visibility = visible ? "visible" : "hidden";
+  }
+
+  #toggleLoadingElementsVisibility() {
+    this.#toggleLoadingPreviousElementVisibility(this.#currentPage > 1);
+    this.#toggleLoadingNextElementVisibility(
+      this.#currentPage < this.#totalPages
+    );
   }
 
   #processLoadMore(container, ratio) {
@@ -129,14 +168,17 @@ export class Shorts {
     }
   }
 
-  async #initPlayers(page, append = true) {
+  async #initPlayers(page, append) {
     if (this.#loadingMore) {
       return;
     }
     this.#loadingMore = true;
     try {
       const sources = await VideoApiService.getVideoSources(page);
-      this.#createVideoPlayers(sources, append);
+      this.#createVideoPlayers(page, sources.sources, append);
+      this.#totalPages = sources.totalPages;
+    } catch (error) {
+      console.error(error);
     } finally {
       this.#loadingMore = false;
     }
@@ -146,34 +188,36 @@ export class Shorts {
     if (this.#loadingMore) {
       return;
     }
-    const nextPage = this.currentPage + 1;
-    await this.#initPlayers(nextPage, true);
+    if (this.#currentPage >= this.#totalPages) {
+      return;
+    }
+    await this.#initPlayers(this.#currentPage + 1, true);
+    this.#currentPage++;
+    this.#saveCurrentPage();
     this.#appContainer.appendChild(this.#loadingNextElement);
-    this.currentPage = nextPage;
   }
 
   async #loadPreviousPage() {
     if (this.#loadingMore) {
       return;
     }
-    if (this.currentPage === 1) {
+    if (this.#currentPage === 1) {
       return;
     }
-    const previousPage = this.currentPage - 1;
-    await this.#initPlayers(previousPage, false);
-    this.currentPage = previousPage;
+    await this.#initPlayers(this.#currentPage - 1, false);
+    this.#currentPage--;
+    this.#saveCurrentPage();
     this.#appContainer.prepend(this.#loadingPreviousElement);
   }
 
-  get currentPage() {
-    let page = AppQueryParam.getNumber(Shorts.#PAGE_QUERY_PARAM, 1);
-    if (page < 1) {
-      page = 1;
-    }
-    return page;
+  #saveCurrentPage() {
+    AppQueryParam.set(Shorts.#PAGE_QUERY_PARAM, this.#currentPage);
   }
 
-  set currentPage(page) {
-    AppQueryParam.set(Shorts.#PAGE_QUERY_PARAM, page);
+  #loadCurrentPage() {
+    this.#currentPage = AppQueryParam.getNumber(Shorts.#PAGE_QUERY_PARAM, 1);
+    if (this.#currentPage < 1) {
+      this.#currentPage = 1;
+    }
   }
 }
