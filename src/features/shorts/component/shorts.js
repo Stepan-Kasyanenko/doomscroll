@@ -9,7 +9,7 @@ await LoadStyle.load("src/features/shorts/component/shorts.css");
 export class Shorts {
   static #PAGE_QUERY_PARAM = "page";
   static #VISIBILITY_HALF = 0.5;
-  static #VISIBILITY_LOAD_MORE = 0.2;
+  static #VISIBILITY_LOAD_MORE = 0.15;
 
   static #instance = null;
 

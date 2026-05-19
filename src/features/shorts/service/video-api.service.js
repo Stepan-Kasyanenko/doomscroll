@@ -52,7 +52,7 @@ export const VideoApiService = {
     return new Promise((resolve) => {
       setTimeout(() => {
         resolve({ sources: SOURCES, totalPages: 10 });
-      }, 2000);
+      }, 1000);
     });
   },
 };
