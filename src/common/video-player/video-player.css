@@ -23,7 +23,7 @@
     height: 100%;
     display: flex;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: var(--color-video-scrim);
     align-items: center;
     .video-player__play-button {
       pointer-events: auto;
@@ -31,13 +31,13 @@
       width: 50px;
       height: 50px;
       border-radius: 50%;
-      background-color: rgba(0, 0, 0, 0.5);
+      background-color: var(--color-video-control-bg);
       border: none;
       cursor: pointer;
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #fff;
+      color: var(--color-video-control-icon);
     }
   }
   .video-player__controls--playing {

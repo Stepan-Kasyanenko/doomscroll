@@ -193,7 +193,7 @@ export class Shorts {
       this.#totalPages = sources.totalPages;
     } catch (error) {
       AppError.createInstance(document.body);
-      Shorts.#instance.destroy();
+      this.destroy();
     } finally {
       this.#loadingMore = false;
     }

@@ -1,3 +1,20 @@
+:root {
+  --color-bg: #121212;
+  --color-text: #e8e8e8;
+  --color-text-muted: #666666;
+
+  --color-overlay-bg: #000000;
+  --color-overlay-text: #ffffff;
+
+  --color-video-scrim: rgba(0, 0, 0, 0.2);
+  --color-video-control-bg: rgba(0, 0, 0, 0.5);
+  --color-video-control-icon: #ffffff;
+
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --color-glow: rgba(255, 255, 255, 0.25);
+}
+
+*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -11,8 +28,8 @@ body {
     -apple-system,
     sans-serif;
   line-height: 1.5;
-  color: #e8e8e8;
-  background: #121212;
+  color: var(--color-text);
+  background: var(--color-bg);
   width: 100vw;
   height: 100vh;
 }
