@@ -10,6 +10,8 @@ export class Shorts {
   static #VISIBILITY_HALF = 0.5;
   static #VISIBILITY_LOAD_MORE = 0.2;
 
+  static #instance = null;
+
   #visibilityShortsObserver = null;
   #visibilityLoadMoreObserver = null;
   #appContainer = null;
@@ -25,9 +27,14 @@ export class Shorts {
 
   static #PAGE_SYMBOL = Symbol("PAGE_NUMBER");
 
-  static async init(mainElement) {
+  static async createInstance(mainElement) {
+    if (Shorts.#instance) {
+      Shorts.#instance.destroy();
+      Shorts.#instance = null;
+    }
     const shorts = new Shorts(mainElement);
-    return shorts.init();
+    Shorts.#instance = shorts;
+    await shorts.init();
   }
 
   constructor(mainElement) {
@@ -41,6 +48,12 @@ export class Shorts {
     this.#loadCurrentPage();
     await this.#initPlayers(this.#currentPage);
     this.#createLoadingMoreElements();
+  }
+
+  destroy() {
+    this.#visibilityShortsObserver.disconnect();
+    this.#visibilityLoadMoreObserver.disconnect();
+    this.#appContainer.remove();
   }
 
   #createLoadingMoreElements() {
