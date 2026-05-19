@@ -17,10 +17,17 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  position: relative;
 
   .app-loading__icon {
-    animation: spin 1s infinite linear;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin 0.85s infinite linear;
+  }
+
+  .app-loading__spinner {
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.25));
   }
 }
 

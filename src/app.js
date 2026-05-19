@@ -5,7 +5,7 @@ export class App {
   static async init() {
     const mainElement = document.querySelector("main");
 
-    AppLoading.createInstance(mainElement);
+    AppLoading.createInstance(document.body);
     try {
       await Shorts.createInstance(mainElement);
     } finally {

@@ -2,6 +2,7 @@ import { VideoApiService } from "../service/video-api.service.js";
 import { VideoPlayer } from "../../../common/video-player/video-player.js";
 import { AppQueryParam } from "../../../util/app-query-param.js";
 import { LoadStyle } from "../../../util/load-style.js";
+import { AppError } from "../../../common/app-error/app-error.js";
 
 await LoadStyle.load("src/features/shorts/component/shorts.css");
 
@@ -191,7 +192,8 @@ export class Shorts {
       this.#createVideoPlayers(page, sources.sources, append);
       this.#totalPages = sources.totalPages;
     } catch (error) {
-      console.error(error);
+      AppError.createInstance(document.body);
+      Shorts.#instance.destroy();
     } finally {
       this.#loadingMore = false;
     }
