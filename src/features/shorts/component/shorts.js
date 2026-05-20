@@ -3,6 +3,7 @@ import { VideoPlayer } from "../../../common/video-player/video-player.js";
 import { AppQueryParam } from "../../../util/app-query-param.js";
 import { LoadStyle } from "../../../util/load-style.js";
 import { AppError } from "../../../common/app-error/app-error.js";
+import { AppLoading } from "../../../common/app-loading/app-loading.js";
 
 await LoadStyle.load("src/features/shorts/component/shorts.css");
 
@@ -25,6 +26,8 @@ export class Shorts {
   #totalPages = 0;
 
   #currentPage = 0;
+
+  #players = [];
 
   static #PAGE_SYMBOL = Symbol("PAGE_NUMBER");
 
@@ -54,6 +57,9 @@ export class Shorts {
   destroy() {
     this.#visibilityShortsObserver.disconnect();
     this.#visibilityLoadMoreObserver.disconnect();
+    this.#players.forEach((player) => {
+      player.destroy();
+    });
     this.#appContainer.remove();
   }
 
@@ -92,9 +98,9 @@ export class Shorts {
     if (ratio > Shorts.#VISIBILITY_HALF) {
       return;
     }
-    const page = container.getAttribute("data-page");
+    const page = Number(container.dataset[Shorts.#PAGE_SYMBOL]);
     if (page && page !== this.#currentPage) {
-      this.#currentPage = parseInt(page, 10);
+      this.#currentPage = page;
       this.#saveCurrentPage();
       this.#toggleLoadingElementsVisibility();
     }
@@ -130,6 +136,8 @@ export class Shorts {
   }
 
   #createVideoPlayers(page, sources, append = true) {
+    let videoContainerToScroll = null;
+    const firstVideoContainer = this.#players[0]?.hostContainer;
     sources.forEach((source, index) => {
       const videoContainer = document.createElement("div");
       videoContainer.className = "app-shorts__container";
@@ -137,35 +145,51 @@ export class Shorts {
       if (append) {
         this.#appContainer.appendChild(videoContainer);
       } else {
-        this.#appContainer.prepend(videoContainer);
+        this.#appContainer.insertBefore(videoContainer, firstVideoContainer);
       }
       videoContainer.dataset[Shorts.#PAGE_SYMBOL] = page;
-      videoContainer.setAttribute("data-page", page);
       this.#visibilityShortsObserver.observe(videoContainer);
-      new VideoPlayer(videoContainer, source);
+      if (append && index === 0) {
+        videoContainerToScroll = videoContainer;
+      }
+      if (!append && index === sources.length - 1) {
+        videoContainerToScroll = videoContainer;
+      }
+      const player = new VideoPlayer(videoContainer, source);
+      this.#players.push(player);
     });
+
+    if (videoContainerToScroll) {
+      videoContainerToScroll.scrollIntoView();
+    }
   }
 
   #createLoadingMoreElement(next) {
     const loadNextElement = document.createElement("div");
-    loadNextElement.className = `app-shorts__loading-more app-shorts__loading-more${next ? "--next" : "--previous"}`;
-    loadNextElement.innerHTML = "Loading more videos...";
+    loadNextElement.className = `app-shorts__loading-more`;
+    AppLoading.createInstance(loadNextElement);
     return loadNextElement;
   }
 
-  #toggleLoadingPreviousElementVisibility(visible) {
-    this.#loadingPreviousElement.style.visibility = visible
-      ? "visible"
-      : "hidden";
+  #toggleLoadingElementVisibility(element, visible) {
+    if (visible) {
+      element.classList.remove("app-shorts__loading-more--hidden");
+    } else {
+      element.classList.add("app-shorts__loading-more--hidden");
+    }
   }
 
   #toggleLoadingNextElementVisibility(visible) {
-    this.#loadingNextElement.style.visibility = visible ? "visible" : "hidden";
+    this.#loadingNextElement.style.visibility = visible ? "" : "hidden";
   }
 
   #toggleLoadingElementsVisibility() {
-    this.#toggleLoadingPreviousElementVisibility(this.#currentPage > 1);
-    this.#toggleLoadingNextElementVisibility(
+    this.#toggleLoadingElementVisibility(
+      this.#loadingPreviousElement,
+      this.#currentPage > 1
+    );
+    this.#toggleLoadingElementVisibility(
+      this.#loadingNextElement,
       this.#currentPage < this.#totalPages
     );
   }
@@ -210,6 +234,7 @@ export class Shorts {
     this.#currentPage++;
     this.#saveCurrentPage();
     this.#appContainer.appendChild(this.#loadingNextElement);
+    this.#toggleLoadingElementsVisibility();
   }
 
   async #loadPreviousPage() {
@@ -223,6 +248,7 @@ export class Shorts {
     this.#currentPage--;
     this.#saveCurrentPage();
     this.#appContainer.prepend(this.#loadingPreviousElement);
+    this.#toggleLoadingElementsVisibility();
   }
 
   #saveCurrentPage() {

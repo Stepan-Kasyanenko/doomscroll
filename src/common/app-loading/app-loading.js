@@ -9,21 +9,10 @@ const LOADING_ICON = `<svg class="app-loading__spinner" xmlns="http://www.w3.org
 export class AppLoading {
   #appLoadingElement = null;
 
-  static #instance = null;
-
-  static async createInstance(mainElement) {
-    if (AppLoading.#instance) {
-      AppLoading.#instance.destroy();
-      AppLoading.#instance = null;
-    }
+  static createInstance(mainElement = document.body) {
     const appLoading = new AppLoading();
     appLoading.init(mainElement);
-    AppLoading.#instance = appLoading;
-  }
-
-  static destroy() {
-    AppLoading.#instance.destroy();
-    AppLoading.#instance = null;
+    return appLoading;
   }
 
   init(mainElement) {

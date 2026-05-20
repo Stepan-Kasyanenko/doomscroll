@@ -10,11 +10,11 @@ export class App {
     Theme.init();
     ThemeToggle.create(document.body);
 
-    AppLoading.createInstance(document.body);
+    const appLoading = AppLoading.createInstance();
     try {
       await Shorts.createInstance(mainElement);
     } finally {
-      AppLoading.destroy();
+      appLoading.destroy();
     }
   }
 }

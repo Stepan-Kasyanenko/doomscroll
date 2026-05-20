@@ -22,20 +22,15 @@
     background-position: center;
   }
   .app-shorts__loading-more {
-    display: flex;
-    justify-content: center;
-    font-size: 1.5rem;
-    color: var(--color-text-muted);
+    position: relative;
+    scroll-snap-align: start;
     height: 100%;
     width: 100%;
   }
 
-  .app-shorts__loading-more--next {
-    align-items: flex-start;
-  }
-
-  .app-shorts__loading-more--previous {
-    align-items: flex-end;
+  .app-shorts__loading-more--hidden {
+    visibility: hidden;
+    scroll-snap-align: none;
   }
 }
 

@@ -22,6 +22,10 @@ export class VideoPlayer {
     VideoPlayer.#byHost.set(this.#hostContainer, this);
     this.#hostContainer.style.backgroundImage = `url(${this.#source.image})`;
   }
+  destroy() {
+    this.disconnect();
+    VideoPlayer.removeByHost(this.#hostContainer);
+  }
   static getByHost(hostContainer) {
     return VideoPlayer.#byHost.get(hostContainer);
   }
@@ -59,6 +63,7 @@ export class VideoPlayer {
       this.#video.playsInline = true;
       this.#video.loop = true;
       this.#video.controls = false;
+      this.#video.muted = true;
       this.#video.src = this.#source.src;
       this.#onToggleClick = this.onToggleClick.bind(this);
       this.#video.addEventListener("click", this.#onToggleClick);
@@ -104,11 +109,6 @@ export class VideoPlayer {
     }
     return !this.#video.paused;
   }
-  destroy() {
-    this.disconnect();
-    VideoPlayer.removeByHost(this.#hostContainer);
-  }
-
   #syncButtonState() {
     if (!this.#connected) {
       return;
