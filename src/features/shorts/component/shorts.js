@@ -179,10 +179,6 @@ export class Shorts {
     }
   }
 
-  #toggleLoadingNextElementVisibility(visible) {
-    this.#loadingNextElement.style.visibility = visible ? "" : "hidden";
-  }
-
   #toggleLoadingElementsVisibility() {
     this.#toggleLoadingElementVisibility(
       this.#loadingPreviousElement,

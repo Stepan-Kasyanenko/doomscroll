@@ -63,7 +63,6 @@ export class VideoPlayer {
       this.#video.playsInline = true;
       this.#video.loop = true;
       this.#video.controls = false;
-      this.#video.muted = true;
       this.#video.src = this.#source.src;
       this.#onToggleClick = this.onToggleClick.bind(this);
       this.#video.addEventListener("click", this.#onToggleClick);
